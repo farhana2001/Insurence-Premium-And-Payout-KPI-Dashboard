@@ -1,0 +1,68 @@
+table 'DM Regional_Manager'
+	lineageTag: f861f366-4be9-4c9c-ba14-7d2ae931c1ba
+
+	column Security
+		dataType: string
+		lineageTag: 8c343f4c-f289-4aa5-a22a-6e6eb5a89087
+		summarizeBy: none
+		sourceColumn: Security
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Regional Manager ID'
+		dataType: string
+		lineageTag: 20cc6605-30a2-46f0-a7d4-b85a6d102a82
+		summarizeBy: none
+		sourceColumn: Regional Manager ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Regional Manager Name'
+		dataType: string
+		lineageTag: c6b08426-8a44-4cd0-81e7-6626cb0d2a27
+		summarizeBy: none
+		sourceColumn: Regional Manager Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mail
+		dataType: string
+		lineageTag: f5babaf9-a6a6-45fb-9807-a59db534e16b
+		summarizeBy: none
+		sourceColumn: Mail
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: 13645074-af8a-46b8-9214-551acde0ed91
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'States Covered'
+		dataType: string
+		lineageTag: da54eaa7-89d7-4001-b022-f520b863721a
+		summarizeBy: none
+		sourceColumn: States Covered
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'DM Regional_Manager' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\VICTUS\OneDrive\datasets\DM.Regional_Manager.csv"),[Delimiter=",", Columns=11, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}, {"Column2", type text}, {"Column3", type text}, {"Column4", type text}, {"Column5", type text}, {"Column6", type text}, {"Column7", type text}, {"Column8", type text}, {"Column9", type text}, {"Column10", type text}, {"Column11", type text}}),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Changed Type",{"Column6", "Column1", "Column2", "Column3", "Column4", "Column5"}),
+				    #"Removed Top Rows" = Table.Skip(#"Removed Other Columns",4),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Removed Top Rows", [PromoteAllScalars=true]),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Promoted Headers",{{"Security", type text}, {"Regional Manager ID", type text}, {"Regional Manager Name", type text}, {"Mail", type text}, {"Region", type text}, {"States Covered", type text}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,55 @@
+table 'parameter - selecting rows'
+	lineageTag: 4737f713-1252-4593-a455-62ff1d514dc8
+
+	column 'parameter - selecting rows'
+		lineageTag: 74e2b258-d822-427e-8c71-af9be0b7dc5b
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'parameter - selecting rows Order'
+
+		relatedColumnDetails
+			groupByColumn: 'parameter - selecting rows Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'parameter - selecting rows Fields'
+		isHidden
+		lineageTag: 3a4f5ecf-588d-40d7-a9bd-94f0f6678882
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'parameter - selecting rows Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'parameter - selecting rows Order'
+		isHidden
+		formatString: 0
+		lineageTag: 313be714-a3e8-449a-9fc6-6ace3ae81a80
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'parameter - selecting rows' = calculated
+		mode: import
+		source =
+				{
+				    ("Policy Holder Name", NAMEOF('DM Customer_Detail_Table'[Policy Holder Name]), 0),
+				    ("Sales Agent", NAMEOF('DM Insurance_Agent_Table'[Sales Agent]), 1),
+				    ("Policy Name", NAMEOF('DM Policy_Protection_Plan'[Policy Name]), 2),
+				    ("Policy Type", NAMEOF('DM Policy_Type'[Policy Type]), 3),
+				    ("Regional Manager", NAMEOF('DM Regional_Manager'[Regional Manager Name]), 4),
+				    ("Zonal Manager ", NAMEOF('DM Zonal_Manager'[Zonal Manager Name]), 5),
+				    ("Tenure Date", NAMEOF('FCT Insurance_Policy_Table'[Tenure Date]), 6),
+				    ("Gender", NAMEOF('DM Customer_Detail_Table'[Gender]), 7),
+				    ("State", NAMEOF('DM Customer_Detail_Table'[State]), 8)
+				}
+
+	annotation PBI_Id = 0e866a89dd29437eb2270d43d2e2e9f6
+

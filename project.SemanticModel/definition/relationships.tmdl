@@ -1,0 +1,49 @@
+relationship 34fcb277-6c1f-4fa6-bae6-8935f101708c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'FCT Insurance_Policy_Table'.'Start Date'
+	toColumn: LocalDateTable_bdb7afa0-cc06-4bf1-b1c9-c340119ad2b3.Date
+
+relationship 7ae087da-f9cf-400f-8a85-4d83b8f48354
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'FCT Insurance_Policy_Table'.'Last Paid Date'
+	toColumn: LocalDateTable_5acfaef1-588e-4c65-a233-b1f15d451ab2.Date
+
+relationship 5724b252-486a-4091-be6d-921cc64b2f8a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'FCT Insurance_Policy_Table'.'Date of Purchase'
+	toColumn: LocalDateTable_cdd8a61b-9caf-4ea3-bb6f-d5c12ad6f7b4.Date
+
+relationship f11e563f-6cac-42a5-b7ac-b61ec2443d49
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'FCT Insurance_Policy_Table'.'Policy Anniversary Date'
+	toColumn: LocalDateTable_6ca5f7a3-025b-40ae-a80d-5cb186632c18.Date
+
+relationship AutoDetected_e62e5586-67a5-4be8-bc48-9629cd6339af
+	fromColumn: 'FCT Insurance_Policy_Table'.'Customer ID'
+	toColumn: 'DM Customer_Detail_Table'.'Customer ID'
+
+relationship AutoDetected_388da315-9f86-4745-b1f1-2c8a545a5a24
+	fromColumn: 'FCT Insurance_Policy_Table'.'Policy Code'
+	toColumn: 'DM Policy_Protection_Plan'.'Policy Code'
+
+relationship AutoDetected_3ae4b945-7596-4d63-81a2-da7a331377a8
+	fromColumn: 'FCT Insurance_Policy_Table'.'Policy Type Code'
+	toColumn: 'DM Policy_Type'.'Policy Type Code'
+
+relationship 9c2e8a27-3115-7d65-78be-801dcf558962
+	fromColumn: 'FCT Insurance_Policy_Table'.'Sales Agent Code'
+	toColumn: 'DM Insurance_Agent_Table'.'Agent Code'
+
+relationship c33c5112-aa72-41a4-b6a9-c860a15d8765
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'FCT Insurance_Policy_Table'.'Tenure Date'
+	toColumn: LocalDateTable_e4e7e8e0-930a-41cd-bc3a-1f7b25e22539.Date
+
+relationship AutoDetected_fb2429bb-2898-4a43-87c5-a0dc5d36e002
+	fromColumn: 'FCT Insurance_Policy_Table'.'Zonal Manager ID'
+	toColumn: 'DM Zonal_Manager'.'Zonal Manager ID'
+
+relationship 6953757e-f513-6805-9f9f-740aeaaf8dd4
+	fromColumn: 'FCT Insurance_Policy_Table'.'RM ID'
+	toColumn: 'DM Regional_Manager'.'Regional Manager ID'
+

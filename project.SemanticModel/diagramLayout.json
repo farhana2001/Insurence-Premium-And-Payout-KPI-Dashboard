@@ -1,0 +1,152 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 594.4000244140625,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 562.58354416555926,
+            "y": 248.46854796726234
+          },
+          "nodeIndex": "DM Customer_Detail_Table",
+          "nodeLineageTag": "4c294b6a-1744-4dfe-9eb3-9b60369338c4",
+          "size": {
+            "height": 185,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 274.14606502034576,
+            "y": 0
+          },
+          "nodeIndex": "DM Insurance_Agent_Table",
+          "nodeLineageTag": "ebdd5a06-7a32-4e26-9f98-2fba472bbb97",
+          "size": {
+            "height": 176,
+            "width": 228
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 350.95554138030764
+          },
+          "nodeIndex": "DM Policy_Protection_Plan",
+          "nodeLineageTag": "50f71da8-714b-4690-bf48-99ec0ce4bc2a",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 0
+          },
+          "nodeIndex": "DM Policy_Type",
+          "nodeLineageTag": "e2ce18c8-b7ff-4e3f-a280-1dcf12cedcd3",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 274.0890290339475,
+            "y": 203
+          },
+          "nodeIndex": "FCT Insurance_Policy_Table",
+          "nodeLineageTag": "a2131a6b-9cd4-4abc-8f7f-d65f147ec333",
+          "size": {
+            "height": 201,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1279.1460650203458,
+            "y": 262.67776954574464
+          },
+          "nodeIndex": "calculation_table",
+          "nodeLineageTag": "fee41e24-434c-494b-8797-d9b08e47b84e",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 339.14606502034576,
+            "y": 440.20000076293945
+          },
+          "nodeIndex": "DM Regional_Manager",
+          "nodeLineageTag": "f861f366-4be9-4c9c-ba14-7d2ae931c1ba",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 549.94605281331451,
+            "y": 22.477770690153818
+          },
+          "nodeIndex": "DM Zonal_Manager",
+          "nodeLineageTag": "ca4f2bf4-c1d6-42bd-bb8c-ef53250879b2",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1847.1460650203458,
+            "y": 198.47777069015382
+          },
+          "nodeIndex": "parameter - selecting rows",
+          "nodeLineageTag": "4737f713-1252-4593-a455-62ff1d514dc8",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2131.1460650203458,
+            "y": 256.10000038146973
+          },
+          "nodeIndex": "Parameter",
+          "nodeLineageTag": "dece2fa2-e57b-4819-a369-433ad5b5670d",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

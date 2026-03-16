@@ -1,0 +1,920 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/1.4.0/schema.json",
+  "displayName": "Chart",
+  "name": "faf14daa8ef8d40c5c52",
+  "options": {
+    "targetVisualNames": [
+      "72c51e724349e0d92fc5"
+    ]
+  },
+  "explorationState": {
+    "version": "1.40",
+    "activeSection": "c74dab2b3438577f60b6",
+    "filters": {
+      "byExpr": [
+        {
+          "name": "31e2832150e1745143ac",
+          "type": "Categorical",
+          "filter": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "f",
+                "Entity": "FCT Insurance_Policy_Table",
+                "Type": 0
+              }
+            ],
+            "Where": [
+              {
+                "Condition": {
+                  "In": {
+                    "Expressions": [
+                      {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Source": "f"
+                            }
+                          },
+                          "Property": "Policy Status"
+                        }
+                      }
+                    ],
+                    "Values": [
+                      [
+                        {
+                          "Literal": {
+                            "Value": "'Active'"
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "FCT Insurance_Policy_Table"
+                }
+              },
+              "Property": "Policy Status"
+            }
+          },
+          "howCreated": 1
+        }
+      ]
+    },
+    "sections": {
+      "c74dab2b3438577f60b6": {
+        "visualContainers": {
+          "365fbb12dd760957f21e": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "2d7ad4419354787d016d": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "d9ea0ee8df3e39b16f7d": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "473fcb65090a4871230e",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "calculation_table"
+                        }
+                      },
+                      "Property": "Total_Annual_Premium"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "e2900630bba25173902c",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DM Zonal_Manager"
+                        }
+                      },
+                      "Property": "Zonal Manager Name"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "ce8d1408dc40ab8057d1",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DM Regional_Manager"
+                        }
+                      },
+                      "Property": "Regional Manager Name"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "98d9f768ee49983e5246",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DM Insurance_Agent_Table"
+                        }
+                      },
+                      "Property": "Sales Agent"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "e1a6a69a045037db3ea9",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "calculation_table"
+                        }
+                      },
+                      "Property": "Total_Premium_Amount"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "731af7e523eb004a3a6a",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "calculation_table"
+                        }
+                      },
+                      "Property": "Total_Premium_Paid"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "f6ca9a486ac033316b74",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "calculation_table"
+                        }
+                      },
+                      "Property": "Total_Premium_Payable"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "1962f041bac0125099ba",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FCT Insurance_Policy_Table"
+                        }
+                      },
+                      "Property": "UnderWriting Expense"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "c015631930912caebb9c",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "FCT Insurance_Policy_Table"
+                            }
+                          },
+                          "Property": "Profit/Gain"
+                        }
+                      },
+                      "Function": 0
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "bcdb5fa42d0852edc377",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DM Customer_Detail_Table"
+                        }
+                      },
+                      "Property": "Policy Holder Name"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "pivotTable",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 1,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DM Zonal_Manager"
+                        }
+                      },
+                      "Property": "Zonal Manager Name"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Rows": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DM Zonal_Manager"
+                        }
+                      },
+                      "Property": "Zonal Manager Name"
+                    }
+                  },
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DM Regional_Manager"
+                        }
+                      },
+                      "Property": "Regional Manager Name"
+                    }
+                  },
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DM Insurance_Agent_Table"
+                        }
+                      },
+                      "Property": "Sales Agent"
+                    }
+                  }
+                ]
+              },
+              "projections": {
+                "Values": [
+                  {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "calculation_table"
+                        }
+                      },
+                      "Property": "Total_Annual_Premium"
+                    }
+                  },
+                  {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "calculation_table"
+                        }
+                      },
+                      "Property": "Total_Premium_Amount"
+                    }
+                  },
+                  {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "calculation_table"
+                        }
+                      },
+                      "Property": "Total_Premium_Paid"
+                    }
+                  },
+                  {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "calculation_table"
+                        }
+                      },
+                      "Property": "Total_Premium_Payable"
+                    }
+                  },
+                  {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FCT Insurance_Policy_Table"
+                        }
+                      },
+                      "Property": "UnderWriting Expense"
+                    }
+                  },
+                  {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "FCT Insurance_Policy_Table"
+                            }
+                          },
+                          "Property": "Profit/Gain"
+                        }
+                      },
+                      "Function": 0
+                    }
+                  }
+                ],
+                "Rows": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DM Zonal_Manager"
+                        }
+                      },
+                      "Property": "Zonal Manager Name"
+                    }
+                  },
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DM Regional_Manager"
+                        }
+                      },
+                      "Property": "Regional Manager Name"
+                    }
+                  },
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DM Insurance_Agent_Table"
+                        }
+                      },
+                      "Property": "Sales Agent"
+                    }
+                  },
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DM Customer_Detail_Table"
+                        }
+                      },
+                      "Property": "Policy Holder Name"
+                    }
+                  }
+                ]
+              },
+              "parameters": {
+                "Rows": [
+                  {
+                    "expr": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "parameter - selecting rows"
+                          }
+                        },
+                        "Property": "parameter - selecting rows"
+                      }
+                    },
+                    "index": 0,
+                    "length": 4,
+                    "sortDirection": 1
+                  }
+                ]
+              },
+              "expansionStates": [
+                {
+                  "roles": [
+                    "Rows"
+                  ],
+                  "levels": [
+                    {
+                      "queryRefs": [
+                        "DM Zonal_Manager.Zonal Manager Name"
+                      ],
+                      "isPinned": true
+                    },
+                    {
+                      "queryRefs": [
+                        "DM Regional_Manager.Regional Manager Name"
+                      ],
+                      "isPinned": true
+                    },
+                    {
+                      "queryRefs": [
+                        "DM Insurance_Agent_Table.Sales Agent"
+                      ],
+                      "isCollapsed": true,
+                      "isPinned": true
+                    },
+                    {
+                      "queryRefs": [
+                        "DM Customer_Detail_Table.Policy Holder Name"
+                      ],
+                      "isCollapsed": true
+                    }
+                  ],
+                  "root": {
+                    "identityValues": null
+                  }
+                }
+              ],
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "d9744e8c04c9716868cf": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "6f7c738c84cba729a403",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "parameter - selecting rows"
+                        }
+                      },
+                      "Property": "parameter - selecting rows"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "general": [
+                    {
+                      "properties": {
+                        "filter": {
+                          "filter": {
+                            "Version": 2,
+                            "From": [
+                              {
+                                "Name": "p",
+                                "Entity": "parameter - selecting rows",
+                                "Type": 0
+                              }
+                            ],
+                            "Where": [
+                              {
+                                "Condition": {
+                                  "In": {
+                                    "Expressions": [
+                                      {
+                                        "Column": {
+                                          "Expression": {
+                                            "SourceRef": {
+                                              "Source": "p"
+                                            }
+                                          },
+                                          "Property": "parameter - selecting rows Fields"
+                                        }
+                                      }
+                                    ],
+                                    "Values": [
+                                      [
+                                        {
+                                          "Literal": {
+                                            "Value": "'''DM Zonal_Manager''[Zonal Manager Name]'"
+                                          }
+                                        }
+                                      ]
+                                    ]
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "parameter - selecting rows"
+                        }
+                      },
+                      "Property": "parameter - selecting rows"
+                    }
+                  }
+                ]
+              },
+              "cachedFilterDisplayItems": [
+                {
+                  "id": {
+                    "scopeId": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "parameter - selecting rows"
+                              }
+                            },
+                            "Property": "parameter - selecting rows Fields"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'''DM Zonal_Manager''[Zonal Manager Name]'"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "displayName": "Zonal Manager "
+                }
+              ]
+            }
+          },
+          "7a6d9ee188b6557f3d80": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "d4c53f63589047e7be2a",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FCT Insurance_Policy_Table"
+                        }
+                      },
+                      "Property": "Tenure Date"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "general": [
+                    {
+                      "properties": {
+                        "filter": {
+                          "filter": {
+                            "Version": 2,
+                            "From": [
+                              {
+                                "Name": "f",
+                                "Entity": "FCT Insurance_Policy_Table",
+                                "Type": 0
+                              }
+                            ],
+                            "Where": [
+                              {
+                                "Condition": {
+                                  "And": {
+                                    "Left": {
+                                      "Comparison": {
+                                        "ComparisonKind": 2,
+                                        "Left": {
+                                          "Column": {
+                                            "Expression": {
+                                              "SourceRef": {
+                                                "Source": "f"
+                                              }
+                                            },
+                                            "Property": "Tenure Date"
+                                          }
+                                        },
+                                        "Right": {
+                                          "Literal": {
+                                            "Value": "datetime'2030-01-01T00:00:00'"
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "Right": {
+                                      "Comparison": {
+                                        "ComparisonKind": 3,
+                                        "Left": {
+                                          "Column": {
+                                            "Expression": {
+                                              "SourceRef": {
+                                                "Source": "f"
+                                              }
+                                            },
+                                            "Property": "Tenure Date"
+                                          }
+                                        },
+                                        "Right": {
+                                          "Literal": {
+                                            "Value": "datetime'2036-01-01T00:00:00'"
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "data": [
+                    {
+                      "properties": {
+                        "startDate": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "datetime'2030-01-01T00:00:00'"
+                            }
+                          }
+                        },
+                        "endDate": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "datetime'2035-12-31T00:00:00'"
+                            }
+                          }
+                        },
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Between'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "orderBy": [
+                {
+                  "Direction": 1,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FCT Insurance_Policy_Table"
+                        }
+                      },
+                      "Property": "Tenure Date"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FCT Insurance_Policy_Table"
+                        }
+                      },
+                      "Property": "Tenure Date"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "72c51e724349e0d92fc5": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "85d64016d0970abc2a9b",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DM Zonal_Manager"
+                        }
+                      },
+                      "Property": "Zonal Manager Name"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "fc8c4ecddad3551d31e1",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "FCT Insurance_Policy_Table"
+                            }
+                          },
+                          "Property": "Total Premium Paid"
+                        }
+                      },
+                      "Function": 0
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "cd35eac910529c90b50d",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "FCT Insurance_Policy_Table"
+                            }
+                          },
+                          "Property": "Total Premium Payable"
+                        }
+                      },
+                      "Function": 0
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "clusteredColumnChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "FCT Insurance_Policy_Table"
+                            }
+                          },
+                          "Property": "Total Premium Paid"
+                        }
+                      },
+                      "Function": 0
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DM Zonal_Manager"
+                        }
+                      },
+                      "Property": "Zonal Manager Name"
+                    }
+                  }
+                ]
+              },
+              "projections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DM Zonal_Manager"
+                        }
+                      },
+                      "Property": "Zonal Manager Name"
+                    }
+                  }
+                ],
+                "Y": [
+                  {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "FCT Insurance_Policy_Table"
+                            }
+                          },
+                          "Property": "Total Premium Paid"
+                        }
+                      },
+                      "Function": 0
+                    }
+                  },
+                  {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "FCT Insurance_Policy_Table"
+                            }
+                          },
+                          "Property": "Total Premium Payable"
+                        }
+                      },
+                      "Function": 0
+                    }
+                  }
+                ]
+              },
+              "parameters": {
+                "Category": [
+                  {
+                    "expr": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "parameter - selecting rows"
+                          }
+                        },
+                        "Property": "parameter - selecting rows"
+                      }
+                    },
+                    "index": 0,
+                    "length": 1
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "objects": {
+      "merge": {
+        "outspacePane": [
+          {
+            "properties": {
+              "expanded": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

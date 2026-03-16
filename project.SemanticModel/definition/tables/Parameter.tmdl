@@ -1,0 +1,53 @@
+table Parameter
+	lineageTag: dece2fa2-e57b-4819-a369-433ad5b5670d
+
+	column Parameter
+		lineageTag: e3d93b86-3b36-4749-9e3d-47b124d9d6cf
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Parameter Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Parameter Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parameter Fields'
+		isHidden
+		lineageTag: 8a44f8b2-cf78-4d74-a021-0fb1fbd8313d
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Parameter Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parameter Order'
+		isHidden
+		formatString: 0
+		lineageTag: fa808397-21f6-4903-9f2b-8c2e4223095a
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Parameter = calculated
+		mode: import
+		source =
+				{
+				    ("Annual Amount Growth", NAMEOF('calculation_table'[Annual Amount Growth]), 0),
+				    ("Annual Growth Rate Fixed", NAMEOF('calculation_table'[Annual Growth Rate Fixed]), 1),
+				    ("Total_Annual_Premium", NAMEOF('calculation_table'[Total_Annual_Premium]), 2),
+				    ("Total_Premium_Amount", NAMEOF('calculation_table'[Total_Premium_Amount]), 3),
+				    ("Total_Premium_Paid", NAMEOF('calculation_table'[Total_Premium_Paid]), 4),
+				    ("Total_Premium_Payable", NAMEOF('calculation_table'[Total_Premium_Payable]), 5),
+				    ("UnderWriting Expense", NAMEOF('FCT Insurance_Policy_Table'[UnderWriting Expense]), 6)
+				}
+
+	annotation PBI_Id = a78715f858354e2f9ffe1f6a30652e2d
+

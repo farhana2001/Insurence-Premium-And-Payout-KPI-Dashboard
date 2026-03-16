@@ -1,0 +1,33 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["DM Customer_Detail_Table","DM Insurance_Agent_Table","DM Policy_Protection_Plan","DM Policy_Type","DM Regional_Manager","DM Zonal_Manager","FCT Insurance_Policy_Table","calculation_table"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'DM Customer_Detail_Table'
+ref table 'DM Insurance_Agent_Table'
+ref table 'DM Policy_Protection_Plan'
+ref table 'DM Policy_Type'
+ref table 'FCT Insurance_Policy_Table'
+ref table DateTableTemplate_871eb0af-cb11-4b5d-be22-1198b1bb403e
+ref table LocalDateTable_bdb7afa0-cc06-4bf1-b1c9-c340119ad2b3
+ref table LocalDateTable_5acfaef1-588e-4c65-a233-b1f15d451ab2
+ref table LocalDateTable_cdd8a61b-9caf-4ea3-bb6f-d5c12ad6f7b4
+ref table LocalDateTable_6ca5f7a3-025b-40ae-a80d-5cb186632c18
+ref table calculation_table
+ref table LocalDateTable_e4e7e8e0-930a-41cd-bc3a-1f7b25e22539
+ref table 'DM Regional_Manager'
+ref table 'DM Zonal_Manager'
+ref table 'parameter - selecting rows'
+ref table Parameter
+
+ref cultureInfo en-US
+

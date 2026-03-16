@@ -1,0 +1,52 @@
+table 'DM Insurance_Agent_Table'
+	lineageTag: ebdd5a06-7a32-4e26-9f98-2fba472bbb97
+
+	column 'Agent Code'
+		dataType: string
+		lineageTag: 5447f521-f5e7-4b9d-bf5f-536b9a68178c
+		summarizeBy: none
+		sourceColumn: Agent Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales Agent'
+		dataType: string
+		lineageTag: 52cfbe3b-94e7-4be7-a643-e515cf650b0f
+		summarizeBy: none
+		sourceColumn: Sales Agent
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Agent Mail'
+		dataType: string
+		lineageTag: bb46b9f4-0237-4ca2-a68a-22d04a2cfa43
+		summarizeBy: none
+		sourceColumn: Agent Mail
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: 8669670e-c734-4b43-9372-a73f5a5901ef
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'DM Insurance_Agent_Table' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\VICTUS\OneDrive\datasets\DM.Insurance_Agent_Table.csv"),[Delimiter=",", Columns=12, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}, {"Column2", type text}, {"Column3", type text}, {"Column4", type text}, {"Column5", type text}, {"Column6", type text}, {"Column7", type text}, {"Column8", type text}, {"Column9", type text}, {"Column10", type text}, {"Column11", type text}, {"Column12", type text}}),
+				    #"Removed Top Rows" = Table.Skip(#"Changed Type",4),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Removed Top Rows", [PromoteAllScalars=true]),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Promoted Headers",{{"Agent Code", type text}, {"Sales Agent", type text}, {"Agent Mail", type text}, {"State", type text}, {"", type text}, {"_1", type text}, {"_2", type text}, {"_3", type text}, {"_4", type text}, {"_5", type text}, {"_6", type text}, {"_7", type text}}),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Changed Type1",{"Agent Code", "Sales Agent", "Agent Mail", "State"})
+				in
+				    #"Removed Other Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

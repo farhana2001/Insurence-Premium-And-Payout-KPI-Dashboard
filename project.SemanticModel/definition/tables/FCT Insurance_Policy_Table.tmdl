@@ -1,0 +1,382 @@
+table 'FCT Insurance_Policy_Table'
+	lineageTag: a2131a6b-9cd4-4abc-8f7f-d65f147ec333
+
+	measure 'UnderWriting Expense' = SUM('FCT Insurance_Policy_Table'[Underwriting expenses])
+		lineageTag: e0d7891b-3572-47ef-85fd-e455d6b7f22d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Policy Number'
+		dataType: string
+		lineageTag: 4201bad2-6185-4a82-85bc-caba6160e5ae
+		summarizeBy: none
+		sourceColumn: Policy Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Start Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b15e6081-a539-497a-b8f2-4f8574d7cdf8
+		summarizeBy: none
+		sourceColumn: Start Date
+
+		variation Variation
+			isDefault
+			relationship: 34fcb277-6c1f-4fa6-bae6-8935f101708c
+			defaultHierarchy: LocalDateTable_bdb7afa0-cc06-4bf1-b1c9-c340119ad2b3.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Last Paid Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d5e1ae08-a06d-41e8-9b55-0f541b87638e
+		summarizeBy: none
+		sourceColumn: Last Paid Date
+
+		variation Variation
+			isDefault
+			relationship: 7ae087da-f9cf-400f-8a85-4d83b8f48354
+			defaultHierarchy: LocalDateTable_5acfaef1-588e-4c65-a233-b1f15d451ab2.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Tenure (Years)'
+		dataType: int64
+		formatString: 0
+		lineageTag: 3d973f58-9dbe-4d97-b2dd-54f01350c3b3
+		summarizeBy: sum
+		sourceColumn: Tenure (Years)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date of Purchase'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: fb6f7402-6d48-46c1-a1fa-dd96f8301fc7
+		summarizeBy: none
+		sourceColumn: Date of Purchase
+
+		variation Variation
+			isDefault
+			relationship: 5724b252-486a-4091-be6d-921cc64b2f8a
+			defaultHierarchy: LocalDateTable_cdd8a61b-9caf-4ea3-bb6f-d5c12ad6f7b4.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Customer ID'
+		dataType: string
+		lineageTag: 25a8f2bd-44b9-4b90-9851-c83f0986b873
+		summarizeBy: none
+		sourceColumn: Customer ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sum Assured INR/Coverage Amount'
+		dataType: double
+		lineageTag: f381c6eb-e95f-4f67-84f2-8d10414d50a0
+		summarizeBy: sum
+		sourceColumn: Sum Assured INR/Coverage Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Premium Amount'
+		dataType: double
+		lineageTag: caa88445-b13c-41f0-95f5-2a1a8160ff16
+		summarizeBy: sum
+		sourceColumn: Premium Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Payment Frequency'
+		dataType: string
+		lineageTag: 83c4a5f8-0b3d-4e5e-88af-ac742e1eb9aa
+		summarizeBy: none
+		sourceColumn: Payment Frequency
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Underwriting expenses'
+		dataType: double
+		lineageTag: 2e77f356-5935-424b-bfa8-33b680caf118
+		summarizeBy: sum
+		sourceColumn: Underwriting expenses
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Sales Agent Code'
+		dataType: string
+		lineageTag: 75b73d2c-9800-4d66-9f70-9342ffb01d55
+		summarizeBy: none
+		sourceColumn: Sales Agent Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Purchase Month'
+		dataType: string
+		lineageTag: 9ae15f75-eaad-4cba-bc42-15e8f1f63f52
+		summarizeBy: none
+		sourceColumn: Purchase Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Purchase Quarter'
+		dataType: string
+		lineageTag: 2f3dfbcf-32c5-446c-95ae-9405880a49bd
+		summarizeBy: none
+		sourceColumn: Purchase Quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Purchase Year'
+		dataType: int64
+		formatString: 0
+		lineageTag: 2c419986-b7ae-4831-b529-326f2084b0ee
+		summarizeBy: sum
+		sourceColumn: Purchase Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Policy Anniversary Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 4072a5fc-29b8-434d-a424-f95969fc187b
+		summarizeBy: none
+		sourceColumn: Policy Anniversary Date
+
+		variation Variation
+			isDefault
+			relationship: f11e563f-6cac-42a5-b7ac-b61ec2443d49
+			defaultHierarchy: LocalDateTable_6ca5f7a3-025b-40ae-a80d-5cb186632c18.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Policy Type Code'
+		dataType: string
+		lineageTag: c43a1447-ed4a-457d-ba27-86afec610064
+		summarizeBy: none
+		sourceColumn: Policy Type Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Policy Code'
+		dataType: string
+		lineageTag: 7d103136-e3c3-434a-8630-c6a85f923060
+		summarizeBy: none
+		sourceColumn: Policy Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Policy Status'
+		dataType: string
+		lineageTag: a215592d-7114-4565-96b6-7f5527282eb7
+		summarizeBy: none
+		sourceColumn: Policy Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: d26873dc-007c-4118-8c05-10be48ab42b5
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'RM ID'
+		dataType: string
+		lineageTag: f626d5dd-b8d9-4fcd-a853-3c2693cb980d
+		summarizeBy: none
+		sourceColumn: RM ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Zonal Manager ID'
+		dataType: string
+		lineageTag: 45c5fcb7-ee49-499e-a8b6-55585c154a9f
+		summarizeBy: none
+		sourceColumn: Zonal Manager ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Total Annual Premium' =
+			
+			SWITCH(TRUE(),
+			'FCT Insurance_Policy_Table'[Payment Frequency] = "Annually",'FCT Insurance_Policy_Table'[Premium Amount]*1,
+			'FCT Insurance_Policy_Table'[Payment Frequency] = "Half Yearly",'FCT Insurance_Policy_Table'[Premium Amount]*2,
+			'FCT Insurance_Policy_Table'[Payment Frequency] = "Quarterly" ,'FCT Insurance_Policy_Table'[Premium Amount]*4,
+			'FCT Insurance_Policy_Table'[Payment Frequency] = "Monthly",'FCT Insurance_Policy_Table'[Premium Amount]*12,
+			BLANK()
+			)
+		lineageTag: f3360ce7-7f59-47ea-ad6a-bac3e65d776f
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Total Premium Amount' = 'FCT Insurance_Policy_Table'[Total Annual Premium]*'FCT Insurance_Policy_Table'[Tenure (Years)]
+		lineageTag: 19693ca2-2f29-4be5-bf94-ddab6f1a1b95
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Premium Payment Duration' =
+			
+			DATEDIFF('FCT Insurance_Policy_Table'[Start Date],'FCT Insurance_Policy_Table'[Last Paid Date],YEAR)
+		formatString: 0
+		lineageTag: 663da5bb-b0fd-4561-986d-1b209aa67301
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Total Premium Paid' =
+			
+			'FCT Insurance_Policy_Table'[Total Annual Premium]*'FCT Insurance_Policy_Table'[Premium Payment Duration]
+		lineageTag: 412b46a4-c8d1-45e1-b64e-4181bc1f035a
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Total Premium Payable' =
+			
+			'FCT Insurance_Policy_Table'[Total Premium Amount]-'FCT Insurance_Policy_Table'[Total Premium Paid]
+		lineageTag: 5c24b7bb-2bcf-41b4-91bf-95b3c255e074
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Maturity Amount' = ```
+			
+			VAR Premium = 'FCT Insurance_Policy_Table'[Total Annual Premium]
+			VAR Tenure = 'FCT Insurance_Policy_Table'[Tenure (Years)]
+			VAR PolicyStatus = 'FCT Insurance_Policy_Table'[Policy Status]
+			VAR PolicyName = RELATED('DM Policy_Protection_Plan'[Policy Name])
+			
+			RETURN
+			IF(PolicyStatus<> "Active",
+			0,
+			VAR IsSpecialPlan =
+			PolicyName IN {"Future Assure Plan","Retire Secure","Smart Term Protect","Guaranteed Wealth Builder","Child Education Plus","Jeevan Suraksha","Income Protection Plan",
+			"Whole Life Shield","ULIP Growth Plan","Life Growth Advantage"}
+			VAR ReturnRate=
+			SWITCH(TRUE(),
+			
+			 // special plan rule (tenure<=8)
+			IsSpecialPlan && Premium <40000 && Tenure<=8,0.08,
+			
+			           // for premium < 40000
+			            Premium < 40000 && Tenure = 8,0.08,
+			            Premium < 40000 && Tenure = 10,0.04,
+			            Premium < 40000 && Tenure = 12,0.045,
+			            Premium < 40000 && Tenure = 15,0.05,
+			            Premium < 40000 && Tenure = 20,0.055,
+			            Premium < 40000 && Tenure = 22,0.06,
+			            Premium < 40000 && Tenure = 25,0.65,
+			            Premium < 40000 && Tenure = 8,0.8,
+			
+			            // for premium b/w 40k and 80k
+			            Premium >= 40000 && Premium <= 80000 && Tenure = 10, 0.05,
+			            Premium >= 40000 && Premium <= 80000 && Tenure = 12, 0.06,
+			            Premium >= 40000 && Premium <= 80000 && Tenure = 15, 0.07,
+			            Premium >= 40000 && Premium <= 80000 && Tenure = 20, 0.075,
+			            Premium >= 40000 && Premium <= 80000 && Tenure = 22, 0.08,
+			            Premium >= 40000 && Premium <= 80000 && Tenure = 25, 0.085,
+			            Premium >= 40000 && Premium <= 80000 && Tenure = 30, 0.1,
+			
+			            // for premium > =80000
+			            Premium >= 80000 && Tenure = 10, 0.08,
+			            Premium >= 80000 && Tenure = 12, 0.085,
+			            Premium >= 80000 && Tenure = 15, 0.09,
+			            Premium >= 80000 && Tenure = 20, 0.095,
+			            Premium >= 80000 && Tenure = 22, 0.1,
+			            Premium >= 80000 && Tenure = 25, 0.15,
+			            Premium >= 80000 && Tenure = 30, 0.2            
+			)
+			RETURN Premium*Tenure*(1+ReturnRate)
+			)
+			```
+		lineageTag: 3f5d2984-31b7-43bd-9342-86a05f0ff2a2
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Annualized ROI (%)' =
+			
+			VAR TotalInvested='FCT Insurance_Policy_Table'[Total Premium Paid]
+			VAR FinalValue = 'FCT Insurance_Policy_Table'[Maturity Amount]
+			VAR Years = 'FCT Insurance_Policy_Table'[Tenure (Years)]
+			RETURN
+			IF(TotalInvested>0 && Years>0,
+			(POWER(DIVIDE(FinalValue,TotalInvested,0),1/Years)-1),
+			BLANK())
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 3ec6c534-1f00-4684-8b12-df5abd6e75c2
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Profit/Gain = 'FCT Insurance_Policy_Table'[Maturity Amount]-'FCT Insurance_Policy_Table'[Total Premium Amount]
+		lineageTag: 4f50e3e1-1f28-4b5f-8a55-8fba00fad1fd
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Tenure Date' = EDATE('FCT Insurance_Policy_Table'[Start Date],'FCT Insurance_Policy_Table'[Tenure (Years)]*12)
+		formatString: Long Date
+		lineageTag: abb9d912-46fa-4ebd-bbed-fd214e66767a
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: c33c5112-aa72-41a4-b6a9-c860a15d8765
+			defaultHierarchy: LocalDateTable_e4e7e8e0-930a-41cd-bc3a-1f7b25e22539.'Date Hierarchy'
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition 'FCT Insurance_Policy_Table' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\VICTUS\OneDrive\datasets\FCT.Insurance_Policy_Table.csv"),[Delimiter=",", Columns=24, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}, {"Column2", type text}, {"Column3", type text}, {"Column4", type text}, {"Column5", type text}, {"Column6", type text}, {"Column7", type text}, {"Column8", type text}, {"Column9", type text}, {"Column10", type text}, {"Column11", type text}, {"Column12", type text}, {"Column13", type text}, {"Column14", type text}, {"Column15", type text}, {"Column16", type text}, {"Column17", type text}, {"Column18", type text}, {"Column19", type text}, {"Column20", type text}, {"Column21", type text}, {"Column22", type text}, {"Column23", type text}, {"Column24", type text}}),
+				    #"Removed Top Rows" = Table.Skip(#"Changed Type",4),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Removed Top Rows", [PromoteAllScalars=true]),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Promoted Headers",{{"Policy Number", type text}, {"Start Date", type date}, {"Last Paid Date", type date}, {"Tenure (Years)", Int64.Type}, {"Date of Purchase", type date}, {"Customer ID", type text}, {"Sum Assured INR/Coverage Amount", type number}, {"Premium Amount", type number}, {"Payment Frequency", type text}, {"Loan Eligible", type text}, {"Loan Amount Allowed", type number}, {"Underwriting expenses", type number}, {"Sales Agent Code", type text}, {"Purchase Month", type text}, {"Purchase Quarter", type text}, {"Purchase Year", Int64.Type}, {"Policy Anniversary Date", type date}, {"Claim ID", type text}, {"Policy Type Code", type text}, {"Policy Code", type text}, {"Policy Status", type text}, {"State", type text}, {"RM ID", type text}, {"Zonal Manager ID", type text}}),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Changed Type1",{"Policy Number", "Start Date", "Last Paid Date", "Tenure (Years)", "Date of Purchase", "Customer ID", "Sum Assured INR/Coverage Amount", "Premium Amount", "Payment Frequency", "Underwriting expenses", "Sales Agent Code", "Purchase Month", "Purchase Quarter", "Purchase Year", "Policy Anniversary Date", "Policy Type Code", "Policy Code", "Policy Status", "State", "RM ID", "Zonal Manager ID"})
+				in
+				    #"Removed Other Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

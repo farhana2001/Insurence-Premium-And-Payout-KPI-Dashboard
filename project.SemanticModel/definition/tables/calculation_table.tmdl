@@ -1,0 +1,78 @@
+table calculation_table
+	lineageTag: fee41e24-434c-494b-8797-d9b08e47b84e
+
+	measure 'CAGR (%)' = ```
+			
+			var InitialValue = 
+			SUM('FCT Insurance_Policy_Table'[Total Premium Paid])
+			VAR FinalValue=
+			SUM('FCT Insurance_Policy_Table'[Maturity Amount])
+			VAR Years =MAX('FCT Insurance_Policy_Table'[Tenure (Years)])
+			RETURN
+			IF(InitialValue>0 && Years>0,
+			(POWER(DIVIDE(FinalValue,InitialValue,0),1/Years)-1),
+			BLANK())
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 8bfd9300-3ed5-4ee9-a005-d9b357f30508
+
+	measure 'Annual Amount Growth' = divide(sum('FCT Insurance_Policy_Table'[Profit/Gain]),SUM('FCT Insurance_Policy_Table'[Tenure (Years)]),0)
+		lineageTag: 34e7dc6f-5f9a-468b-9fc3-2820e0b74f9d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Annual ROI' = DIVIDE([Annual Amount Growth],SUM('FCT Insurance_Policy_Table'[Total Annual Premium]))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 49fb0354-9134-4179-b6ab-cd70c021d4f8
+
+	measure 'Annual Growth Rate Fixed' = DIVIDE([Annual Amount Growth],SUM('FCT Insurance_Policy_Table'[Total Annual Premium]),0)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: d92a0ded-0a63-401d-9433-6095f4d0af82
+
+	measure Total_Annual_Premium = sum('FCT Insurance_Policy_Table'[Total Annual Premium])
+		lineageTag: 6474277d-acac-4a53-b8ae-b92bc63f7386
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Total_Premium_Amount = SUM('FCT Insurance_Policy_Table'[Total Premium Amount])
+		lineageTag: d18d98af-4dcb-4f2b-9f85-2c1c90da4794
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Total_Premium_Paid = SUM('FCT Insurance_Policy_Table'[Total Premium Paid])
+		lineageTag: 4e98245d-5b3b-4ecf-914c-aaa8d1fec146
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Total_Premium_Payable = SUM('FCT Insurance_Policy_Table'[Total Premium Payable])
+		lineageTag: 8e11bd65-d70a-4990-a3da-6e7eafda14d8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Dynamic Title' = ```
+			
+			VAR SelectedParameter = SELECTEDVALUE('Parameter'[Parameter Fields])
+			RETURN 
+			    SelectedParameter & " by Policy"
+			```
+		lineageTag: a6cbcd2d-adae-4ee9-9263-4aff35bd030a
+
+	column Column1
+		dataType: string
+		lineageTag: 6dfc09f6-141a-4f47-b76b-194a8086982a
+		summarizeBy: none
+		sourceColumn: Column1
+
+		annotation SummarizationSetBy = Automatic
+
+	partition calculation_table = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

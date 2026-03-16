@@ -1,0 +1,270 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "d9ea0ee8df3e39b16f7d",
+  "position": {
+    "x": 237.66880481738445,
+    "y": 94.10236942008116,
+    "z": 0,
+    "height": 608.04607932975512,
+    "width": 1006.171488414714,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DM Zonal_Manager"
+                    }
+                  },
+                  "Property": "Zonal Manager Name"
+                }
+              },
+              "queryRef": "DM Zonal_Manager.Zonal Manager Name",
+              "nativeQueryRef": "Zonal Manager ",
+              "active": true,
+              "displayName": "Zonal Manager "
+            }
+          ],
+          "fieldParameters": [
+            {
+              "parameterExpr": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "parameter - selecting rows"
+                    }
+                  },
+                  "Property": "parameter - selecting rows"
+                }
+              },
+              "index": 0,
+              "length": 1,
+              "sortDirection": "Ascending"
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "calculation_table"
+                    }
+                  },
+                  "Property": "Total_Annual_Premium"
+                }
+              },
+              "queryRef": "calculation_table.Total_Annual_Premium",
+              "nativeQueryRef": "Total_Annual_Premium"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "calculation_table"
+                    }
+                  },
+                  "Property": "Total_Premium_Amount"
+                }
+              },
+              "queryRef": "calculation_table.Total_Premium_Amount",
+              "nativeQueryRef": "Total_Premium_Amount"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "calculation_table"
+                    }
+                  },
+                  "Property": "Total_Premium_Paid"
+                }
+              },
+              "queryRef": "calculation_table.Total_Premium_Paid",
+              "nativeQueryRef": "Total_Premium_Paid"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "calculation_table"
+                    }
+                  },
+                  "Property": "Total_Premium_Payable"
+                }
+              },
+              "queryRef": "calculation_table.Total_Premium_Payable",
+              "nativeQueryRef": "Total_Premium_Payable"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FCT Insurance_Policy_Table"
+                    }
+                  },
+                  "Property": "UnderWriting Expense"
+                }
+              },
+              "queryRef": "FCT Insurance_Policy_Table.UnderWriting Expense",
+              "nativeQueryRef": "UnderWriting Expense"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FCT Insurance_Policy_Table"
+                        }
+                      },
+                      "Property": "Profit/Gain"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(FCT Insurance_Policy_Table.Profit/Gain)",
+              "nativeQueryRef": " Profit/Gain",
+              "displayName": " Profit/Gain"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "DM Zonal_Manager"
+                  }
+                },
+                "Property": "Zonal Manager Name"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "expansionStates": [
+      {
+        "roles": [
+          "Rows"
+        ],
+        "levels": [
+          {
+            "queryRefs": [
+              "DM Zonal_Manager.Zonal Manager Name"
+            ],
+            "isPinned": true
+          }
+        ],
+        "root": {}
+      }
+    ],
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "layout": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Tabular'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "22D"
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "3D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#a666b0'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

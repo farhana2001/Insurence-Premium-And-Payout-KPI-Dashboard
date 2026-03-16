@@ -1,0 +1,124 @@
+table 'DM Customer_Detail_Table'
+	lineageTag: 4c294b6a-1744-4dfe-9eb3-9b60369338c4
+
+	column 'Customer ID'
+		dataType: string
+		lineageTag: 38009aee-8e4f-4643-ac17-9a94e1fbc5f9
+		summarizeBy: none
+		sourceColumn: Customer ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Policy Holder Name'
+		dataType: string
+		lineageTag: 177863ad-db68-414a-a417-83161faad3cb
+		summarizeBy: none
+		sourceColumn: Policy Holder Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gender
+		dataType: string
+		lineageTag: 2dc68b75-c67f-4356-967b-be0a3a08ba59
+		summarizeBy: none
+		sourceColumn: Gender
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Age at Entry'
+		dataType: int64
+		formatString: 0
+		lineageTag: 3e86bada-dfc3-48a2-8086-f8b2cedae27b
+		summarizeBy: none
+		sourceColumn: Age at Entry
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Current Age'
+		dataType: int64
+		formatString: 0
+		lineageTag: 95e74270-9a21-4d48-8012-2fd0687341d6
+		summarizeBy: none
+		sourceColumn: Current Age
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Occupation
+		dataType: string
+		lineageTag: 79191cf7-2ec0-42bb-9478-1e0b62b1d820
+		summarizeBy: none
+		sourceColumn: Occupation
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Smoker Status'
+		dataType: string
+		lineageTag: 7ae7d826-501c-4dad-a41e-375e6f731359
+		summarizeBy: none
+		sourceColumn: Smoker Status
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Medical Exam Required'
+		dataType: string
+		lineageTag: 17052440-4603-4f1e-ac14-d8ae77f4e6b9
+		summarizeBy: none
+		sourceColumn: Medical Exam Required
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nationality
+		dataType: string
+		lineageTag: 99ef89b3-7730-46f3-b38f-06bc23cedf4f
+		summarizeBy: none
+		sourceColumn: Nationality
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: 7381e6fb-3ef7-45b3-b4dd-935a37d4c1a5
+		summarizeBy: none
+		sourceColumn: State
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'DM Customer_Detail_Table' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\VICTUS\OneDrive\datasets\DM.Customer_Detail_Table.csv"),[Delimiter=",", Columns=12, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}, {"Column2", type text}, {"Column3", type text}, {"Column4", type text}, {"Column5", type text}, {"Column6", type text}, {"Column7", type text}, {"Column8", type text}, {"Column9", type text}, {"Column10", type text}, {"Column11", type text}, {"Column12", type text}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Changed Type", each ([Column1] <> "" and [Column1] <> "Customers Table")),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Filtered Rows", [PromoteAllScalars=true]),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Promoted Headers",{{"Customer ID", type text}, {"Policy Holder Name", type text}, {"Gender", type text}, {"Age at Entry", Int64.Type}, {"Current Age", Int64.Type}, {"Occupation", type text}, {"Smoker Status", type text}, {"Medical Exam Required", type text}, {"Nationality", type text}, {"State", type text}, {"", type text}, {"_1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type1",{"", "_1"})
+				in
+				    #"Removed Columns"
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

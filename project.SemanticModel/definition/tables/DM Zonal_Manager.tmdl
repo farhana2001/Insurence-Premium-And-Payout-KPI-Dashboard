@@ -1,0 +1,52 @@
+table 'DM Zonal_Manager'
+	lineageTag: ca4f2bf4-c1d6-42bd-bb8c-ef53250879b2
+
+	column 'Zonal Manager ID'
+		dataType: string
+		lineageTag: d73ec65c-129f-4549-ab1a-ccfd80daab97
+		summarizeBy: none
+		sourceColumn: Zonal Manager ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Zonal Manager Name'
+		dataType: string
+		lineageTag: 90c36357-a00e-44ad-8538-a8d6a8005a1c
+		summarizeBy: none
+		sourceColumn: Zonal Manager Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mail
+		dataType: string
+		lineageTag: bc519f5c-194f-41a0-9a5d-acba4219c326
+		summarizeBy: none
+		sourceColumn: Mail
+
+		annotation SummarizationSetBy = Automatic
+
+	column Security
+		dataType: string
+		lineageTag: 971586ab-f43c-4b0c-a940-0d2381033d93
+		summarizeBy: none
+		sourceColumn: Security
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'DM Zonal_Manager' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\VICTUS\OneDrive\datasets\DM.Zonal_Manager.csv"),[Delimiter=",", Columns=11, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}, {"Column2", type text}, {"Column3", type text}, {"Column4", type text}, {"Column5", type text}, {"Column6", type text}, {"Column7", type text}, {"Column8", type text}, {"Column9", type text}, {"Column10", type text}, {"Column11", type text}}),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Changed Type",{"Column1", "Column2", "Column3", "Column4"}),
+				    #"Removed Top Rows" = Table.Skip(#"Removed Other Columns",4),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Removed Top Rows", [PromoteAllScalars=true]),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Promoted Headers",{{"Zonal Manager ID", type text}, {"Zonal Manager Name", type text}, {"Mail", type text}, {"Security", type text}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
